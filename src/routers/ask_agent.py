@@ -1,5 +1,6 @@
 """Agentic RAG agent"""
 
+import asyncio
 import json
 import logging
 import os
@@ -16,9 +17,9 @@ from src.routers.agentic_rag.message_utils import MsgUtils
 from src.schemas.app_schemas import ChatModel
 
 from .utils.constants import (
-    ASK_AGENT_RATE_LIMIT,
-    ASK_AGENT_RATE_WINDOW_SEC,
     CHAT_THREAD_TTL_SEC,
+    DEFAULT_ASK_AGENT_RATE_LIMIT,
+    DEFAULT_ASK_AGENT_RATE_WINDOW_SEC,
     MAX_CHAT_THREADS,
     REST_API_403_ERROR,
     REST_API_429_ERROR,
@@ -30,14 +31,35 @@ from .utils.rate_limit import RateLimiter
 from .utils.thread_registry import ThreadRegistry
 
 load_dotenv()
+
+
+def get_positive_int_env(name: str, default: int) -> int:
+    """Read a positive integer from an environment variable. Stop the app if the value is invalid."""
+    value = os.getenv(name, "").strip()
+    if not value:
+        return default
+    try:
+        number = int(value)
+    except ValueError:
+        number = 0
+    if number < 1:
+        raise RuntimeError(f"{name} must be a positive integer, but got '{value}'.")
+    return number
+
+
 log = LogDev()
-rate_limiter = RateLimiter(ASK_AGENT_RATE_LIMIT, ASK_AGENT_RATE_WINDOW_SEC)
+# Each client IP address can start the agent at most ASK_AGENT_RATE_LIMIT times
+# in ASK_AGENT_RATE_WINDOW_SEC seconds.
+rate_limiter = RateLimiter(
+    get_positive_int_env("ASK_AGENT_RATE_LIMIT", DEFAULT_ASK_AGENT_RATE_LIMIT),
+    get_positive_int_env("ASK_AGENT_RATE_WINDOW_SEC", DEFAULT_ASK_AGENT_RATE_WINDOW_SEC),
+)
 thread_registry = ThreadRegistry(MAX_CHAT_THREADS, CHAT_THREAD_TTL_SEC)
 
 msg_util = MsgUtils()
 PY_FILE_NAME = "[src/routers/ask_agent.py]: "
 router = APIRouter()
-ENABLE_LOG_DEV = os.getenv("ENABLE_LOG_DEV")
+ENABLE_LOG_DEV = os.getenv("ENABLE_LOG_DEV", "False").lower() == "true"
 
 # https://langchain-ai.github.io/langgraph/concepts/streaming/#streaming-graph-outputs-stream-and-astream
 # https://langchain-ai.github.io/langgraph/how-tos/streaming-specific-nodes/
@@ -114,6 +136,8 @@ async def exec_graph_stream(request: ChatModel, req: Request):
     start_time = time.time()
     # The complete message is stored at the end of the Streaming messages
     last_comp_message = ""
+    # Stays None if the graph streams no message
+    message = None
     try:
         graph_app = req.app.state.graph_app
         async for mode, chunk in graph_app.astream(
@@ -128,7 +152,7 @@ async def exec_graph_stream(request: ChatModel, req: Request):
                     or langgraph_node == "ans_llm_solo"
                     or langgraph_node == "ask_human"
                 ):
-                    if ENABLE_LOG_DEV == True:
+                    if ENABLE_LOG_DEV:
                         print(message.content, end="", flush=True)
                     data = {"type": "msg", "content": message.content}
                     yield f"{json.dumps(data)}\n\n"
@@ -139,7 +163,10 @@ async def exec_graph_stream(request: ChatModel, req: Request):
                 data = {"type": "custom", "content": custom_event}
                 yield f"{json.dumps(data)}\n\n"
         # Get the complete message stored at the end of messages
-        last_comp_message = message.content[1:-1]
+        if message is not None and isinstance(message.content, str):
+            last_comp_message = message.content[1:-1]
+        else:
+            logging.warning(f"{PY_FILE_NAME}The agent returned no message.")
         sanitized_answer = last_comp_message
         data = {"type": "final_msg", "content": sanitized_answer}
         yield f"{json.dumps(data)}\n\n"
@@ -157,7 +184,9 @@ async def exec_graph_stream(request: ChatModel, req: Request):
             "error_id": error_id,
         }
         yield f"{json.dumps(data)}\n\n"
-        raise Exception(err)
+        # End the stream normally. Raising here would cut the connection,
+        # and the front end would move to the error page before showing the message.
+        return
     end_time = time.time()
     elapsed_time = end_time - start_time
     log.print("\n-- Elapsed time --")
@@ -177,11 +206,28 @@ async def release_old_threads(chat_id: str, req: Request):
       chat_id (str): chat_id of the current request.
       req (Request): The current request object.
     """
-    for old_id in thread_registry.touch(chat_id):
+    await delete_threads(req.app.state.graph_app, thread_registry.touch(chat_id))
+
+
+async def delete_threads(graph_app, chat_ids: list[str]):
+    """Delete the conversation history of the chat_ids from the checkpointer (MemorySaver)."""
+    for old_id in chat_ids:
         try:
-            await req.app.state.graph_app.checkpointer.adelete_thread(old_id)
+            await graph_app.checkpointer.adelete_thread(old_id)
         except Exception as err:
             logging.error(f"Error: [/api/ask_agent] failed to delete old thread: {err}")
+
+
+async def expire_threads_periodically(graph_app, interval_sec: float):
+    """
+    Delete expired conversation history at regular intervals.
+
+    Without this, old history is deleted only when a new request comes in,
+    so it would stay in memory while nobody uses the app.
+    """
+    while True:
+        await asyncio.sleep(interval_sec)
+        await delete_threads(graph_app, thread_registry.expire())
 
 
 @router.post("/api/ask_agent")

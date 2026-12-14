@@ -134,6 +134,8 @@ async def exec_graph_stream_with_history(
     start_time = time.time()
     # The complete message is stored at the end of the Streaming messages
     last_comp_message = ""
+    # Stays None if the graph streams no message
+    message = None
     try:
         graph_app = req.app.state.graph_app
         async for mode, chunk in graph_app.astream(
@@ -159,7 +161,10 @@ async def exec_graph_stream_with_history(
                 data = {"type": "custom", "content": custom_event}
                 yield f"{json.dumps(data)}\n\n"
         # Get the complete message stored at the end of messages
-        last_comp_message = message.content[1:-1]
+        if message is not None and isinstance(message.content, str):
+            last_comp_message = message.content[1:-1]
+        else:
+            logger.warning("The agent returned no message.")
         sanitized_answer = last_comp_message
         data = {"type": "final_msg", "content": sanitized_answer}
         yield f"{json.dumps(data)}\n\n"

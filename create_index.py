@@ -20,6 +20,8 @@ from langchain_community.vectorstores.faiss import FAISS
 from langchain_huggingface import HuggingFaceEmbeddings
 from pypdf import PdfReader
 
+from src.routers.agentic_rag.index_store import save_index
+
 # --------------------------------------------------------------------------- #
 # Low‑level I/O helpers
 # --------------------------------------------------------------------------- #
@@ -36,6 +38,20 @@ def iter_paths(pattern: str | Path) -> Iterable[Path]:
     return root_path.rglob(glob_pat)
 
 
+def to_relative_source(path: Path) -> str:
+    """
+    Return the path relative to the current directory (project root), with "/" separators.
+
+    The absolute path contains the user name and the folder of the machine,
+    so it must not be saved in the index that is uploaded to GitHub.
+    """
+    try:
+        return path.resolve().relative_to(Path.cwd().resolve()).as_posix()
+    except ValueError:
+        # Outside the project folder: keep only the file name.
+        return path.name
+
+
 def load_text_files(pattern: str | Path) -> List[Document]:
     """Load .txt /.md files into LangChain Documents."""
     docs: List[Document] = []
@@ -47,7 +63,11 @@ def load_text_files(pattern: str | Path) -> List[Document]:
         docs.append(
             Document(
                 page_content=content,
-                metadata={"source": str(path), "title": path.name, "page_no": 1},
+                metadata={
+                    "source": to_relative_source(path),
+                    "title": path.name,
+                    "page_no": 1,
+                },
             )
         )
     return docs
@@ -66,7 +86,7 @@ def load_pdf_files(pattern: str | Path) -> List[Document]:
                 Document(
                     page.extract_text() or "",
                     metadata={
-                        "source": str(path),
+                        "source": to_relative_source(path),
                         "title": path.name,
                         "page_no": page_no,
                     },
@@ -116,8 +136,12 @@ def build_index(
     embeddings = HuggingFaceEmbeddings(model_name=embed_model_name)
     index = FAISS.from_documents(chunks, embeddings)
 
-    out_dir.mkdir(parents=True, exist_ok=True)
-    index.save_local(out_dir)
+    # Save without pickle (index.faiss + docstore.json). See src/routers/agentic_rag/index_store.py.
+    save_index(index, out_dir)
+    # Remove the old pickle file if it exists, so that it is not used by mistake.
+    old_pickle = out_dir / "index.pkl"
+    if old_pickle.exists():
+        old_pickle.unlink()
     print(f"✅ Index saved to {out_dir}")
 
 

@@ -103,6 +103,10 @@ pip install -r requirements.txt
 `env.template` ファイルをコピーして、`.env` という名前に変更します。環境に合わせて設定を行います。
 
 - `SESSION_SECRET_KEY` には 32 文字以上のランダムな文字列を設定してください。未設定、短すぎる、`***` のままの場合はアプリが起動しません。`python -c "import secrets; print(secrets.token_urlsafe(32))"` で生成できます。それぞれ異なる値を設定してください。
+- `ENABLE_LOG_DEV=True` にすると、ユーザーの質問と回答がコンソールに出力されます。開発時以外は `False` にしてください。
+- `CORS_ORIGINS` は、フロントをこのサーバー(`dist/`)から配信する場合や、Vite のプロキシ経由で使う場合は不要です。空にしてください。フロントを別のオリジンから配信する場合だけ、JSON のリスト(例: `["https://chat.example.com"]`)で指定します。`*` は指定できません。
+- `ALLOWED_HOSTS` は、`Host` ヘッダーで受け付けるホスト名です(カンマ区切り)。既定値は `127.0.0.1,localhost` です。別の名前(例: `chat.example.com`)でアクセスさせる場合は、その名前を追加してください。追加しないと 400 になります。
+- `ASK_AGENT_RATE_LIMIT` と `ASK_AGENT_RATE_WINDOW_SEC` で、接続元 IP アドレスごとに Agent へ質問できる回数を制限します(既定値: 60 秒に 10 回)。超えると 429 になります。同じ NAT、VPN、リバースプロキシの裏にいるユーザーは同じ IP アドレスに見えるため、この上限を共有します。その場合は「同じ IP の裏にいる人数 × 2〜3」程度に設定してください。値を大きくすると、LLM と Tavily の利用量も増えます。
 - `PROMPT_LANG`、`AGENT_THOUGHT_LANG`、`FRONT_MSG_LANG`、`RAG_INDEX_LANG` を設定することで、英語または日本語の表示を切り替えることが可能です。**日本語で使用する場合は、`JA` の値をセットしてください。**
 - `MAX_PLAN` によって、Agent が作成する Plan 数の最大値を設定できます。
 - Agent が最初のターンで回答を見つけられなかった場合、次のターンとして再度 Plan を立て直します。その最大ターン数は `MAX_TURN` で設定できます。
@@ -152,11 +156,13 @@ LANGSMITH_PROJECT=pr-smug-tension-10
 
 ## RAG 用 Vector DB について
 
-`src\routers\agentic_rag\index` 内に `index.faiss` と `index.pkl` ファイルがあり、このデータを検索します。検索は `src\routers\agentic_rag\auto_research.py` 内の `search_rag` 関数で行います。
+`src\routers\agentic_rag\index\<言語>` 内に `index.faiss`(ベクトル)と `docstore.json`(文書)ファイルがあり、このデータを検索します。検索は `src\routers\agentic_rag\auto_research.py` 内の `search_rag` 関数で行います。
 
 ## アプリケーションの起動
 
 - バックエンドのルートフォルダーで `uvicorn main:app` を実行します（`pip install -r requirements.txt` は OSS 変更時のみ）。サーバーは [http://127.0.0.1:8000](http://127.0.0.1:8000) で起動します。
+- **1 プロセスで起動してください。** `--workers` や `WEB_CONCURRENCY` は使わないでください。会話履歴、レート制限、chat_id の照合はプロセスのメモリに保存しており、プロセス間で共有されません。複数ワーカーを指定すると起動時に停止します。会話履歴は、サーバーを再起動したときと、24 時間使われなかったときにも削除されます。
+- 別のマシンのリバースプロキシの配下に置く場合は、uvicorn を `--forwarded-allow-ips <プロキシのIP>` 付きで起動してください。レート制限が、プロキシの IP ではなくユーザーの IP(`X-Forwarded-For`)で数えられるようになります。プロキシ経由でしかサーバーに届かない構成でない限り、`*` は指定しないでください。クライアントが IP アドレスを偽れるようになるためです。あわせて、ホスト名を `ALLOWED_HOSTS` に追加してください。
 - フロントエンドを起動し、URL [http://localhost:3000/](http://localhost:3000/) にアクセスします。起動方法はフロントエンド側コード `agentc_rag_dxclab_client` の README.md を参照してください。
 
 ## Vector DB データの変更方法
@@ -167,7 +173,7 @@ Vector DB へデータを登録します。
 
 - この script が`rag_docs` フォルダー内の txt、pdf、md ファイルを読み込んでインデックスを作成し、`src\routers\agentic_rag\index` に保存します。
 - 英語の文書は `rag_docs/en`、日本語の文書は `rag_docs/ja` に保管してください。
-- `create_index.py` を実行すると、`Choose language to index ('ja' or 'en'):` のように聞かれるため、`ja` または `en` を入力してください。すると、`index.faiss` と `index.pkl` の 2 つのファイルが作成されます。`ja` を入力した場合は、`src\routers\agentic_rag\index\ja` フォルダーにファイルが作成され、`en` の場合は同じく `en` フォルダーに作成されます。
+- `create_index.py` を実行すると、`Choose language to index ('ja' or 'en'):` のように聞かれるため、`ja` または `en` を入力してください。すると、`index.faiss` と `docstore.json` の 2 つのファイルが作成されます。以前の `index.pkl` は使いません(pickle の読み込みはコードを実行できるため)。存在する場合は削除されます。`ja` を入力した場合は、`src\routers\agentic_rag\index\ja` フォルダーにファイルが作成され、`en` の場合は同じく `en` フォルダーに作成されます。
 - インデックスは、環境変数 `HUG_EMBE_MODEL_NAME` で指定した埋め込みモデルを使用して作成します。
 - テキストの分割には、LangChain の `CharacterTextSplitter` を使用します。指定した文字数ごとに文書を分割します。文書のセクションごとに分割するなど、分割単位を変更する場合はカスタマイズが必要です。
 

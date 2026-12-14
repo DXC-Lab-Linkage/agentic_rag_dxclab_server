@@ -8,7 +8,6 @@ import arxiv
 from dotenv import load_dotenv
 from langchain.prompts import PromptTemplate
 from langchain_community.retrievers import TavilySearchAPIRetriever
-from langchain_community.vectorstores.faiss import FAISS
 from langchain_core.exceptions import OutputParserException
 from langchain_core.messages import AIMessage
 from langchain_core.output_parsers import JsonOutputParser, StrOutputParser
@@ -20,10 +19,12 @@ from langgraph.prebuilt import InjectedState
 from langgraph.types import Command, StreamWriter
 from typing_extensions import Annotated
 
+from src.routers.agentic_rag.index_store import load_index
 from src.routers.agentic_rag.message_utils import MsgUtils
 from src.routers.agentic_rag.param_llm import get_gpt_model
 from src.routers.agentic_rag.search_answer import SearchAnswerEngine
 from src.routers.agentic_rag.state import State
+from src.routers.agentic_rag.untrusted_content import wrap_untrusted
 from src.routers.utils.agent_msg_manager import AgentMsgManager
 from src.routers.utils.log_dev import LogDev
 from src.routers.utils.prompt_manager import PromptManager
@@ -34,6 +35,44 @@ load_dotenv()
 prompt_mgr = PromptManager()
 agent_msg_mgr = AgentMsgManager()
 msg_util = MsgUtils()
+
+
+def is_content_filter_error(err: Exception) -> bool:
+    """
+    Check whether the error was caused by the content filter of the LLM service
+    (e.g. Azure OpenAI rejects the prompt as a jailbreak / prompt injection).
+
+    Args:
+      err (Exception): The exception raised by the LLM call.
+
+    Returns:
+      bool: True if it is a content filter error.
+    """
+    if getattr(err, "code", None) == "content_filter":
+        return True
+    err_str = str(err)
+    return "content_filter" in err_str or "ResponsibleAIPolicyViolation" in err_str
+
+
+def dump_filtered_prompt(node_name: str, prompt, input_data: dict, err: Exception):
+    """
+    Save the prompt that was rejected by the content filter (only when ENABLE_LOG_DEV is True).
+
+    Args:
+      node_name (str): Node name (used in the file name).
+      prompt (PromptTemplate): The prompt template that was used.
+      input_data (dict): The input values of the prompt.
+      err (Exception): The exception raised by the LLM call.
+    """
+    try:
+        rendered = prompt.invoke(input_data).to_string()
+    except Exception as render_err:  # The dump must not break the main process.
+        rendered = f"(Failed to render the prompt: {render_err})"
+    log.dump(
+        f"content_filter_{node_name}",
+        f"# Error\n{err}\n\n# Rendered prompt\n{rendered}",
+    )
+
 
 AGENT_THOUGHT_LANG = os.environ.get("AGENT_THOUGHT_LANG", "en")
 RAG_INDEX_LANG = os.environ.get("RAG_INDEX_LANG", "en")
@@ -57,9 +96,8 @@ if RAG_INDEX_LANG.lower() == "ja":
     index_path = Path("src/routers/agentic_rag/index/ja").resolve()
 else:
     index_path = Path("src/routers/agentic_rag/index/en").resolve()
-vector_store = FAISS.load_local(
-    index_path, embeddings, allow_dangerous_deserialization=True
-)
+# Load without pickle (index.faiss + docstore.json), so that a replaced index file cannot run code.
+vector_store = load_index(index_path, embeddings)
 
 # API key of Tavily search
 os.environ["TAVILY_API_KEY"] = os.getenv("TAVILY_API_KEY")
@@ -252,9 +290,9 @@ class AutoResearchAgent:
                     sa_ins.truncate_text(result.page_content, max_search_txt)
                 )
                 url = result.metadata["source"]
-                answer += (
-                    f"## Title: {title}\n### URL:{url}\n### Content:\n{content}\n\n"
-                )
+                # Web pages are untrusted: mark them so that the LLM treats them only as data.
+                doc = f"## Title: {title}\n### URL:{url}\n### Content:\n{content}"
+                answer += wrap_untrusted(doc, "web") + "\n\n"
                 doc_cnt += 1
         except Exception as err:
             err_str = f"Error: A problem occurred while searching. {err}"
@@ -318,7 +356,9 @@ class AutoResearchAgent:
                 published = result.published
                 summary = result.summary
                 url = result.entry_id
-                answer += f"## Title: {title}, Published: {published}, Url: {url} \n{summary}\n\n"
+                # Papers are external data: mark them so that the LLM treats them only as data.
+                doc = f"## Title: {title}, Published: {published}, Url: {url} \n{summary}"
+                answer += wrap_untrusted(doc, "arxiv") + "\n\n"
                 doc_cnt += 1
         except Exception as err:
             err_str = f"Error: A problem occurred while searching. {err}"
@@ -515,7 +555,18 @@ class AutoResearchAgent:
             "date_time": date_time,
         }
         chain = prompt | model | StrOutputParser()
-        answer_llm = chain.invoke(input_data, config=config)
+        try:
+            answer_llm = chain.invoke(input_data, config=config)
+        except Exception as err:
+            if not is_content_filter_error(err):
+                raise
+            # The content filter rejected the prompt. Return a message instead of stopping with an error.
+            dump_filtered_prompt("create_final_answer", prompt, input_data, err)
+            log.print(f"Content filter error in create_final_answer: {err}")
+            if AGENT_THOUGHT_LANG.lower() == "ja":
+                answer_llm = "申し訳ありません。検索結果に含まれる内容がAIサービスのコンテンツフィルターに検知されたため、回答を作成できませんでした。質問の表現を変えて、もう一度お試しください。"
+            else:
+                answer_llm = "Sorry, I could not create an answer because the content filter of the AI service flagged some of the search results. Please rephrase your question and try again."
         answer = AIMessage(
             content=json.dumps(answer_llm, ensure_ascii=False), additional_kwargs={}
         )
@@ -568,7 +619,16 @@ class AutoResearchAgent:
                 "date_time": date_time,
             }
             chain = prompt | model | JsonOutputParser()
-            answer_json = chain.invoke(input_data, config=config)
+            try:
+                answer_json = chain.invoke(input_data, config=config)
+            except Exception as err:
+                if not is_content_filter_error(err):
+                    raise
+                # The content filter rejected the prompt (e.g. a search result looks like a prompt injection).
+                # Replanning would use the same search results, so skip it and go to the final answer.
+                dump_filtered_prompt("judge_replan", prompt, input_data, err)
+                log.print(f"Content filter error in judge_replan. Skip replanning: {err}")
+                answer_json = {"is_included": "yes"}
             value = answer_json.get("is_included")
             if value == "yes":
                 # Do not replan if answer is included

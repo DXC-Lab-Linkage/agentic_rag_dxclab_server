@@ -1,0 +1,250 @@
+{
+ "version": 1,
+ "index_to_docstore_id": [
+  "cc132b55-2f5f-48c8-bd27-0f58f673342c",
+  "a2347e63-7a53-41f0-b35b-e8515e71cab3",
+  "8d3546a3-5548-4b8e-a9f0-b315ee23c616",
+  "ac0c5afb-60ff-4cc6-a3a9-b47f83551814",
+  "6b1a103d-e414-4d11-9006-c5a7598fd15f",
+  "c6d77a23-b643-467f-b53b-b20aa2b07f0f",
+  "1ca25fcd-6e5c-43e6-ba4f-49e3c25f5ab6",
+  "72912a0b-2387-47ca-a604-87b9001d4343",
+  "f8e50e84-2954-4729-861c-140a5dde65f4",
+  "45c100c7-cec7-4cd8-a67a-29de40fffee9",
+  "04382e50-70b4-43e5-a5b5-81e401531249",
+  "974acf93-e985-4424-a4b4-685682ae5fdc",
+  "069e742b-7572-493b-862a-48b79ab91a09",
+  "51aead66-ca16-46fe-9f49-39578b3d9a75",
+  "f9c4e2d7-2eae-48db-8b67-8e35d53a583f",
+  "c61fd768-ec87-4bd8-81e1-47916f9c95c8",
+  "b98470d8-5c84-49e8-b4cc-984eeee3fbba",
+  "d0c223b1-64b8-4fa7-a5b0-2f66fbcfa990",
+  "0660daff-5f4f-409d-ac10-1c75fb154d00",
+  "41c05fc2-7d59-409a-a91b-b1d570f6fa21",
+  "073008d4-de0c-4619-84dd-1eac65fc60f5",
+  "07e4b1a4-535c-4c13-b94a-ee7bb1e4678d",
+  "021f965a-c3eb-4431-ae77-6b764cbfb064",
+  "ad4c0901-377d-44b5-9723-eef7ca3c237d",
+  "8efd3022-81a5-4d93-87c2-17f0dc3d8ed9",
+  "2378b5c7-4884-4533-95eb-ce6c3ff992a4",
+  "cc0176b1-3450-4b87-901f-cf60cda2beaa"
+ ],
+ "docs": {
+  "cc132b55-2f5f-48c8-bd27-0f58f673342c": {
+   "page_content": "# Fic-GreenLife_Accounting_HR_Fulfillment\n**Accounting:**\n- Cost management considering environmental impact, handling subsidies and grants\n**Human Resources:**\n- Securing specialized personnel in the environmental and energy fields, emphasizing work-life balance\n**Fulfillment:**\n- Optimization of installation and maintenance of renewable energy equipment",
+   "metadata": {
+    "source": "rag_docs/en/Fic-GreenLife_Accounting_HR_Fulfillment.md",
+    "title": "Fic-GreenLife_Accounting_HR_Fulfillment.md",
+    "page_no": 1
+   }
+  },
+  "a2347e63-7a53-41f0-b35b-e8515e71cab3": {
+   "page_content": "# Fic-GreenLife - Recent News Topics\n- **Year of Establishment:** 2005\n- **Number of Employees:** 180\n**Main Business Activities:**\n- Support for the introduction of renewable energy\n- Environmental consulting\n- Support for sustainable agriculture\n- Development of biomass power generation systems\n- Planning of regional revitalization projects\n- Promotion of ecotourism\n- **Sales Revenue (Fiscal Year 2024):** 3.8 billion yen\n- **Main Customer Base:** Local governments, small and medium-sized enterprises, agricultural corporations\n- **Overseas Offices:** Germany, Netherlands",
+   "metadata": {
+    "source": "rag_docs/en/Fic-GreenLife_CompanyOverview.md",
+    "title": "Fic-GreenLife_CompanyOverview.md",
+    "page_no": 1
+   }
+  },
+  "8d3546a3-5548-4b8e-a9f0-b315ee23c616": {
+   "page_content": "# Fic-GreenLife - Compliance and Commitment to SDGs\n## Compliance\n- **Adherence to Environmental Laws:**  \n  Fic-GreenLife strictly complies with environmental regulations and maintains high compliance standards in the fields of renewable energy implementation and environmental consulting. Regular environmental audits ensure sustainable operations.\n- **Transparent Information Disclosure:**  \n  We actively disclose information regarding environmental performance and corporate activities, providing highly transparent reports to shareholders, customers, and the local community.\n## Commitment to SDGs\n- **Promotion of Clean Energy (SDG 7):**  \n  By introducing and optimally operating renewable energy facilities, we promote the spread of clean energy and contribute to the establishment of a sustainable energy supply system.\n- **Climate Change Measures (SDG 13):**  \n  Through the introduction of biomass power generation and hydrogen energy technology, we strive to reduce greenhouse gas emissions and implement comprehensive measures against climate change.\n- **Regional Revitalization:**  \n  We develop collaborative projects with local governments, aiming to balance regional economic revitalization with environmental conservation.",
+   "metadata": {
+    "source": "rag_docs/en/Fic-GreenLife_Compliance_and_SDGs_Initiatives.md",
+    "title": "Fic-GreenLife_Compliance_and_SDGs_Initiatives.md",
+    "page_no": 1
+   }
+  },
+  "ac0c5afb-60ff-4cc6-a3a9-b47f83551814": {
+   "page_content": "# Fic-GreenLife - Recent News Topics\n- **2005:** Established as an environmental consulting company\n- **2013:** Expanded consulting services for companies specializing in environmental protection\n- **2020:** Established a European base\n- **2024:** Entered the hydrogen energy sector",
+   "metadata": {
+    "source": "rag_docs/en/Fic-GreenLife_Corporate_History.md",
+    "title": "Fic-GreenLife_Corporate_History.md",
+    "page_no": 1
+   }
+  },
+  "6b1a103d-e414-4d11-9006-c5a7598fd15f": {
+   "page_content": "# Fic-GreenLife - Recent News Topics\n- **Environmental Consultant (30s, Female):**  \n  \"I find it rewarding to work in a job that contributes to the realization of a sustainable society!\"\n- **Renewable Energy Engineer (40s, Male):**  \n  \"Being involved in the development of new energy technologies allows me to constantly engage in innovative initiatives, which is very appealing.\"\n- **Agricultural DX Promotion Officer (20s, Male):**  \n  \"I'm delighted to be involved in work that utilizes cutting-edge IoT technology in agriculture to create a sustainable future.\"\n- **CSR Manager (30s, Female):**  \n  \"There are many projects that fulfill corporate social responsibility, allowing me to truly feel the impact of social contribution in my work!\"\n- **Project Coordinator (30s, Male):**  \n  \"The company has a good internal communication environment where I can freely propose ideas.\"",
+   "metadata": {
+    "source": "rag_docs/en/Fic-GreenLife_EmployeeVoices.md",
+    "title": "Fic-GreenLife_EmployeeVoices.md",
+    "page_no": 1
+   }
+  },
+  "c6d77a23-b643-467f-b53b-b20aa2b07f0f": {
+   "page_content": "# Fic-GreenLife - Financial indicators\n- **Sales Growth Rate (Year-over-Year):** 8%\n- **Operating Profit Margin:** 10%\n- **Customer Satisfaction Index (out of 10):** 8.9\n- **Employee Satisfaction Index (out of 10):** 8.5\n- **Overseas Sales Ratio:** 15%\n- **Research and Development Expense Ratio:** 9%",
+   "metadata": {
+    "source": "rag_docs/en/Fic-GreenLife_Financial_Indicators.md",
+    "title": "Fic-GreenLife_Financial_Indicators.md",
+    "page_no": 1
+   }
+  },
+  "1ca25fcd-6e5c-43e6-ba4f-49e3c25f5ab6": {
+   "page_content": "# Fic-GreenLife - Product Information Details\n## GreenPulse\n- **Overview:** A monitoring and management system for renewable energy.\n- **Features:**\n  - Real-time monitoring of energy generation and consumption\n  - Predictive maintenance function\n  - Visualization of environmental impact\n  - Optimal operation proposals through analytical reports\n- **Target:** Local governments and energy supply companies\n## EcoAdvisor\n- **Overview:** A consulting platform for promoting sustainable practices.\n- **Features:**\n  - Provision of personalized environmental advice\n  - Regular environmental audits and assessments\n  - Support for compliance with regulations\n  - Formulation of eco-improvement plans\n- **Target:** Companies and municipalities working to reduce environmental impact\n## AgroSustain\n- **Overview:** A smart solution supporting sustainable agricultural management.\n- **Features:**\n  - Crop monitoring using sensor data\n  - Productivity improvement analysis linked with weather information\n  - Proposals for optimal resource utilization\n  - Management of crop health and preventive measures\n- **Target:** Agricultural corporations and local farmers\n## BioGen\n- **Overview:** A highly efficient biomass power generation system.\n- **Features:**\n  - Energy conversion process of organic waste\n  - Low environmental impact design\n  - Ensuring stability of energy supply\n  - Maintenance support through autonomous operation\n- **Target:** Environmentally conscious energy companies\n## EcoTour Connect\n- **Overview:** A digital platform supporting the planning and management of ecotourism experiences.\n- **Features:**\n  - Customization and reservation management of travel plans\n  - Collaboration with eco-tour operators\n  - Provision of real-time travel information\n  - Introduction of sustainable tourism resources\n- **Target:** Tourism operators and travelers promoting ecotourism",
+   "metadata": {
+    "source": "rag_docs/en/Fic-GreenLife_ProductInformationDetails.md",
+    "title": "Fic-GreenLife_ProductInformationDetails.md",
+    "page_no": 1
+   }
+  },
+  "72912a0b-2387-47ca-a604-87b9001d4343": {
+   "page_content": "# Fic-GreenLife - Recent News Topics\n- Initiation of a new biomass power generation project in collaboration with local governments",
+   "metadata": {
+    "source": "rag_docs/en/Fic-GreenLife_Recent_News_Topics.md",
+    "title": "Fic-GreenLife_Recent_News_Topics.md",
+    "page_no": 1
+   }
+  },
+  "f8e50e84-2954-4729-861c-140a5dde65f4": {
+   "page_content": "# Fic-GreenLife - Research Institutes and Overseas Locations\n**Research Institutes:**\n- Environmental Energy Research Institute (Hokkaido)\n- Carbon Neutral Technology Lab (Amsterdam, Netherlands)\n**Overseas Locations:**\n- Germany (Berlin)\n- Netherlands (Rotterdam)",
+   "metadata": {
+    "source": "rag_docs/en/Fic-GreenLife_Research_OverseasBases.md",
+    "title": "Fic-GreenLife_Research_OverseasBases.md",
+    "page_no": 1
+   }
+  },
+  "45c100c7-cec7-4cd8-a67a-29de40fffee9": {
+   "page_content": "# Fic-NextFood - Recent News Topics\n**Accounting:**\n- Optimization of cost management systems specific to the food industry\n**Human Resources:**\n- Strengthening the recruitment of food technologists, promoting growth programs for young employees\n**Fulfillment:**\n- Enhancing traceability in food distribution, improving the efficiency of cold chain logistics",
+   "metadata": {
+    "source": "rag_docs/en/Fic-NextFood_Accounting_HumanResources_Fulfillment.md",
+    "title": "Fic-NextFood_Accounting_HumanResources_Fulfillment.md",
+    "page_no": 1
+   }
+  },
+  "04382e50-70b4-43e5-a5b5-81e401531249": {
+   "page_content": "# Fic-NextFood - Recent News Topics\n- **Year of Establishment:** 2018\n- **Number of Employees:** 90\n**Main Business Activities:**\n- Food tech (alternative meat and plant-based food) development\n- Solutions for improving food distribution efficiency\n- Food waste reduction services\n- Enhancing food nutritional value through biotechnology\n- Online food market operation\n- Research and development of next-generation food materials\n- **Sales Revenue (Fiscal Year 2024):** 2.2 billion yen\n- **Main Customer Base:** Retailers, food manufacturers, restaurant chains\n- **Overseas Locations:** United Kingdom, Australia",
+   "metadata": {
+    "source": "rag_docs/en/Fic-NextFood_CompanyOverview.md",
+    "title": "Fic-NextFood_CompanyOverview.md",
+    "page_no": 1
+   }
+  },
+  "974acf93-e985-4424-a4b4-685682ae5fdc": {
+   "page_content": "# Fic-NextFood - Compliance and Commitment to SDGs\n## Compliance\n- **Food Safety and Quality Management:**  \n  Fic-NextFood has implemented a rigorous quality management system based on domestic and international food safety regulations, ensuring the provision of safe and high-quality products.\n- **Ethical Supply Chain:**  \n  Clear ethical standards are set in the procurement process, and fair transactions with suppliers are conducted. Transparent management is thoroughly enforced for all raw materials.\n## Commitment to SDGs\n- **Eradication of Hunger and Improvement of Nutrition (SDG 2, SDG 3):**  \n  By developing alternative meats and plant-based foods, we provide sustainable and nutritious food, contributing to food security and health promotion.\n- **Responsible Production and Consumption (SDG 12):**  \n  Through the reduction of food loss and the introduction of efficient distribution systems, we are working to reduce environmental impact and establish a sustainable production system.\n- **Regional Collaboration:**  \n  We are strengthening collaboration with local food producers and developing initiatives that achieve both the revitalization of the regional economy and environmental conservation.",
+   "metadata": {
+    "source": "rag_docs/en/Fic-NextFood_Compliance_and_SDGS_Initiatives.md",
+    "title": "Fic-NextFood_Compliance_and_SDGS_Initiatives.md",
+    "page_no": 1
+   }
+  },
+  "069e742b-7572-493b-862a-48b79ab91a09": {
+   "page_content": "# Fic-NextFood - Recent News Topics\n- **2018:** Founded as a food tech company\n- **2019:** Launched alternative meat products in the market\n- **2023:** Established bases in the UK and Australia\n- **2025:** Planning to announce new cultured meat products for the global market",
+   "metadata": {
+    "source": "rag_docs/en/Fic-NextFood_Corporate_History.md",
+    "title": "Fic-NextFood_Corporate_History.md",
+    "page_no": 1
+   }
+  },
+  "51aead66-ca16-46fe-9f49-39578b3d9a75": {
+   "page_content": "# Fic-NextFood - Recent News Topics\n- **Food Development Researcher (30s, Female):**  \n  \"It's exciting to be involved in creating the foods of the future, such as alternative meats and cultured meats!\"\n- **Quality Control Manager (40s, Male):**  \n  \"The efforts to provide safe and delicious food are solid, and it's a job I can be proud of.\"\n- **Marketing Representative (20s, Female):**  \n  \"It's stimulating to learn about trends in the food industry while challenging new market development!\"\n- **Logistics Operations Representative (30s, Male):**  \n  \"I'm happy to be involved in creating systems that contribute to solving social issues, such as cold chain logistics and food waste reduction.\"\n- **Overseas Business Development (30s, Male):**  \n  \"Being involved in strategy planning targeting the global market allows me to feel the growth in my work.\"",
+   "metadata": {
+    "source": "rag_docs/en/Fic-NextFood_Employee_Voices.md",
+    "title": "Fic-NextFood_Employee_Voices.md",
+    "page_no": 1
+   }
+  },
+  "f9c4e2d7-2eae-48db-8b67-8e35d53a583f": {
+   "page_content": "# Fic-NextFood -Recent News Topics\n- **Sales Growth Rate (Year-on-Year):** 25%\n- **Operating Profit Margin:** 7%\n- **Customer Satisfaction Index (Out of 10):** 9.2\n- **Employee Satisfaction Index (Out of 10):** 8.7\n- **Overseas Sales Ratio:** 10%\n- **Research and Development Expense Ratio:** 14%",
+   "metadata": {
+    "source": "rag_docs/en/Fic-NextFood_FinancialIndicators.md",
+    "title": "Fic-NextFood_FinancialIndicators.md",
+    "page_no": 1
+   }
+  },
+  "c61fd768-ec87-4bd8-81e1-47916f9c95c8": {
+   "page_content": "# Fic-NextFood - Product Information Details\n## NextBite\n- **Overview:** Innovative alternative meat products.\n- **Features:**\n  - Replication of traditional meat texture and flavor\n  - High-protein, low-fat design\n  - Environmentally friendly manufacturing process\n  - Optimization of nutritional balance\n- **Target:** Health-conscious and environmentally aware consumers\n## PlantDelight\n- **Overview:** A line of plant-based foods for health-conscious consumers.\n- **Features:**\n  - Rich in plant-derived proteins\n  - Well-balanced nutritional components\n  - Diverse flavor offerings\n  - Low-calorie design\n- **Target:** Individuals conscious of health, beauty, and dieting\n## FoodFlow\n- **Overview:** Distribution efficiency solutions for the food industry.\n- **Features:**\n  - Optimization of the entire supply chain\n  - Automated logistics management\n  - Reduction of waste loss and inventory management\n  - Real-time tracking system\n- **Target:** Food manufacturers, retailers, distributors\n## NutriBoost\n- **Overview:** Products enhancing the nutritional value of foods using biotechnology.\n- **Features:**\n  - Fortification with vitamins and minerals\n  - Suppression of nutritional loss during food processing\n  - Balance of taste and health value\n  - Formulation based on scientific evidence\n- **Target:** Food manufacturers, health food market\n## FreshMarket\n- **Overview:** An online food market directly connecting local food producers and consumers.\n- **Features:**\n  - Promotion of fresh food supply\n  - Support for direct transactions with producers\n  - Provision of transparent distribution information\n  - Promotion of regional economic revitalization\n- **Target:** Local consumers, local food producers, consumers with an organic orientation",
+   "metadata": {
+    "source": "rag_docs/en/Fic-NextFood_ProductInformationDetails.md",
+    "title": "Fic-NextFood_ProductInformationDetails.md",
+    "page_no": 1
+   }
+  },
+  "b98470d8-5c84-49e8-b4cc-984eeee3fbba": {
+   "page_content": "# Fic-NextFood - Recent News Topics\nNationwide Food Supermarket and Alternative Meat Product Trade Agreement Acquired",
+   "metadata": {
+    "source": "rag_docs/en/Fic-NextFood_Recent_News_Topics.md",
+    "title": "Fic-NextFood_Recent_News_Topics.md",
+    "page_no": 1
+   }
+  },
+  "d0c223b1-64b8-4fa7-a5b0-2f66fbcfa990": {
+   "page_content": "# Fic-NextFood - Research Institutes and Overseas Bases\n**Research Institutes:**\n- Food Innovation Institute (Osaka)\n- Biofood Research Center (Cambridge, UK)\n**Overseas Locations:**\n- United Kingdom (London)\n- Australia (Melbourne)",
+   "metadata": {
+    "source": "rag_docs/en/Fic-NextFood_Research_OverseasBases.md",
+    "title": "Fic-NextFood_Research_OverseasBases.md",
+    "page_no": 1
+   }
+  },
+  "0660daff-5f4f-409d-ac10-1c75fb154d00": {
+   "page_content": "# Fic-TechFrontier - Company History\n- **2010:** Established in Tokyo, started with web application development as the main business\n- **2013:** Launched cloud solutions business and partnered with major companies\n- **2016:** Began research and development of AI technology\n- **2021:** Announced IoT platform\n- **2024:** Started providing data management systems for government and municipalities",
+   "metadata": {
+    "source": "rag_docs/en/Fic-TechFrontier - Company_History.md",
+    "title": "Fic-TechFrontier - Company_History.md",
+    "page_no": 1
+   }
+  },
+  "41c05fc2-7d59-409a-a91b-b1d570f6fa21": {
+   "page_content": "# Fic-TechFrontier - Accounting, HR, Fulfillment\n**Accounting:**\n- Automation of accounting tasks using AI, implementation of cloud ERP\n**Human Resources:**\n- Enhancement of remote work policies for IT engineers, career development support\n**Fulfillment:**\n- Operation of cloud-based support systems, on-demand technical assistance",
+   "metadata": {
+    "source": "rag_docs/en/Fic-TechFrontier_Accounting_HR_Fulfillment.md",
+    "title": "Fic-TechFrontier_Accounting_HR_Fulfillment.md",
+    "page_no": 1
+   }
+  },
+  "073008d4-de0c-4619-84dd-1eac65fc60f5": {
+   "page_content": "# Fic-TechFrontier - Company Overview\n- **Established:** 2010\n- **Number of employees:** 250\n**Main business:**\n- Software development\n- Cloud service provision\n- AI solutions\n- Cybersecurity measures\n- IoT device management\n- Big data analysis\n- **Revenue (Fiscal Year 2024):** 5 billion yen\n- **Main Customer Base:** Medium to Large Enterprises\n- **Overseas Offices:** United States (Silicon Valley), Singapore",
+   "metadata": {
+    "source": "rag_docs/en/Fic-TechFrontier_CompanyOverview.md",
+    "title": "Fic-TechFrontier_CompanyOverview.md",
+    "page_no": 1
+   }
+  },
+  "07e4b1a4-535c-4c13-b94a-ee7bb1e4678d": {
+   "page_content": "# Fic-TechFrontier - Compliance and Initiatives for SDGs\n## Compliance\n- **Internal Control and Information Security:**  \n  Fic-TechFrontier utilizes cutting-edge cybersecurity technologies and has established a rigorous internal control system. Through regular internal audits and ethics training, we strive to enhance the compliance awareness of all employees.\n- **Ethical Standards and Transparency:**  \n  We have formulated clear ethical standards for all employees and conduct regular evaluations by external auditing bodies. By achieving highly transparent corporate management, we strengthen trust relationships with stakeholders.\n## Commitment to SDGs\n- **Promoting Innovation (SDG 9):**  \n  To drive sustainable technological innovation, we actively invest in research and development, focusing on the development of environmentally friendly products and services.\n- **Responsible Consumption and Production (SDG 12):**  \n  Through cloud services and AI solutions, we achieve efficient resource utilization and waste reduction, contributing to the establishment of a sustainable production system.\n- **Strengthening Partnerships (SDG 17):**  \n  We deepen collaboration with domestic and international companies, government agencies, and research institutions, promoting joint projects aimed at realizing a sustainable society.",
+   "metadata": {
+    "source": "rag_docs/en/Fic-TechFrontier_Compliance_SDGS.md",
+    "title": "Fic-TechFrontier_Compliance_SDGS.md",
+    "page_no": 1
+   }
+  },
+  "021f965a-c3eb-4431-ae77-6b764cbfb064": {
+   "page_content": "# Fic-TechFrontier - Recent News Topics\n- **Software Engineer (30s, Male):**  \n  \"The environment is equipped to engage with cutting-edge AI technology, and the constant opportunity for new challenges is appealing!\"\n- **Project Manager (40s, Female):**  \n  \"The flexibility in work style allows me to efficiently advance projects while utilizing remote work.\"\n- **Cloud Architect (30s, Male):**  \n  \"Collaborating with a global team broadens my perspective and contributes to skill enhancement.\"\n- **Data Scientist (20s, Female):**  \n  \"The company offers abundant technical sharing sessions and hackathons, providing a continuous learning environment!\"\n- **Security Engineer (30s, Male):**  \n  \"Being involved in the latest research on cybersecurity allows for exciting work.\"",
+   "metadata": {
+    "source": "rag_docs/en/Fic-TechFrontier_EmployeeVoices.md",
+    "title": "Fic-TechFrontier_EmployeeVoices.md",
+    "page_no": 1
+   }
+  },
+  "ad4c0901-377d-44b5-9723-eef7ca3c237d": {
+   "page_content": "# Fic-TechFrontier - Recent News Topics\n- **Sales Growth Rate (Year-on-Year):** 12%\n- **Operating Profit Margin:** 15%\n- **Customer Satisfaction Index (Out of 10):** 8.6\n- **Employee Satisfaction Index (Out of 10):** 8.0\n- **Overseas Sales Ratio:** 20%\n- **Research and Development Expense Ratio:** 12%",
+   "metadata": {
+    "source": "rag_docs/en/Fic-TechFrontier_Financial_Indicators.md",
+    "title": "Fic-TechFrontier_Financial_Indicators.md",
+    "page_no": 1
+   }
+  },
+  "8efd3022-81a5-4d93-87c2-17f0dc3d8ed9": {
+   "page_content": "# Fic-TechFrontier - Product Information Details\n## TechGuard\n- **Overview:** Cutting-edge cybersecurity solutions.\n- **Features:**\n  - Real-time threat detection\n  - Advanced encryption technology\n  - Automated incident response\n  - Easy integration with existing systems\n- **Target:** Companies seeking to enhance network security, from medium-sized to large enterprises\n## CloudStream\n- **Overview:** A cloud management platform boasting high scalability and efficiency.\n- **Features:**\n  - Optimization of data processing\n  - Flexible storage options\n  - Integrated management in multi-cloud environments\n  - Achieving auto-scaling and high availability\n- **Target:** Companies operating large-scale cloud environments\n## AI Insight\n- **Overview:** An AI solution enabling real-time data analysis and predictive analytics.\n- **Features:**\n  - High-speed data processing and predictive modeling\n  - Custom report generation\n  - Provision of business insights\n  - Continuous accuracy improvement through machine learning\n- **Target:** Companies looking to leverage AI for business decision-making and operational improvement\n## IoT Connect\n- **Overview:** An integrated platform enhancing the management and connectivity of IoT devices.\n- **Features:**\n  - Secure device connectivity\n  - Efficient device management and monitoring\n  - Collection and analysis of vast sensor data\n  - Support for interoperability between heterogeneous devices\n- **Target:** Companies deploying smart infrastructure and IoT systems",
+   "metadata": {
+    "source": "rag_docs/en/Fic-TechFrontier_ProductInformationDetails.md",
+    "title": "Fic-TechFrontier_ProductInformationDetails.md",
+    "page_no": 1
+   }
+  },
+  "2378b5c7-4884-4533-95eb-ce6c3ff992a4": {
+   "page_content": "# Fic-TechFrontier - Recent News Topics\n- Signed AI project contract with major financial company",
+   "metadata": {
+    "source": "rag_docs/en/Fic-TechFrontier_Recent_News_Topics.md",
+    "title": "Fic-TechFrontier_Recent_News_Topics.md",
+    "page_no": 1
+   }
+  },
+  "cc0176b1-3450-4b87-901f-cf60cda2beaa": {
+   "page_content": "# Fic-TechFrontier - Research Institutes and Overseas Bases\n- AI & Cloud Research Institute (Tokyo/Yokohama)\n- Next Generation Computing Research Center (Silicon Valley)\n## Overseas Locations:\n- United States (Silicon Valley)\n- Singapore\n- India (Bangalore)",
+   "metadata": {
+    "source": "rag_docs/en/Fic-TechFrontier_ResearchInstitute_OverseasBases.md",
+    "title": "Fic-TechFrontier_ResearchInstitute_OverseasBases.md",
+    "page_no": 1
+   }
+  }
+ }
+}

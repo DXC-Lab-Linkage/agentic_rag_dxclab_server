@@ -101,6 +101,10 @@ pip install -r requirements.txt
 Copy the `env.template` file and rename it to `.env`. Configure the settings according to your environment.
 
 - Set `SESSION_SECRET_KEY` to a random string of at least 32 characters. The app does not start if it is not set, is too short, or is left as `***`. Generate one with `python -c "import secrets; print(secrets.token_urlsafe(32))"`. Use different values for each key.
+- `ENABLE_LOG_DEV=True` prints user questions and answers to the console. Keep it `False` except during development.
+- `CORS_ORIGINS` is not needed when the front end is served from this server (`dist/`) or through the Vite proxy. Leave it empty. Set it as a JSON list (e.g. `["https://chat.example.com"]`) only when the front end is served from another origin. `*` is not allowed.
+- `ALLOWED_HOSTS` lists the host names accepted in the `Host` header (comma-separated). The default is `127.0.0.1,localhost`. When users access the server by another name (e.g. `chat.example.com`), add that name; otherwise requests are rejected with 400.
+- `ASK_AGENT_RATE_LIMIT` and `ASK_AGENT_RATE_WINDOW_SEC` limit how often each client IP address can ask the agent (default: 10 times in 60 seconds). Requests over the limit get 429. Users behind the same NAT, VPN or reverse proxy share one IP address and therefore share the limit. In that case, set about (number of users behind the address) x 2 to 3. Higher values also increase the use of the LLM and Tavily.
 - By setting `PROMPT_LANG`, `AGENT_THOUGHT_LANG`, `RAG_INDEX_LANG` and `FRONT_MSG_LANG`, you can switch the display between English and Japanese.
 - Use `MAX_PLAN` to set the maximum number of Plans the Agent can create.
 - If the Agent fails to find an answer on the first turn, it will re-plan for the next turn. The maximum number of turns can be configured with `MAX_TURN`.
@@ -150,7 +154,7 @@ LANGSMITH_PROJECT=pr-smug-tension-10
 
 ## About the Vector DB for RAG
 
-The files `index.faiss` and `index.pkl` are located in `src\routers\agentic_rag\index`, and this data is used for searching. The search is performed by the `search_rag` function in `src\routers\agentic_rag\auto_research.py`.
+The files `index.faiss` (vectors) and `docstore.json` (documents) are located in `src\routers\agentic_rag\index\<lang>`, and this data is used for searching. The search is performed by the `search_rag` function in `src\routers\agentic_rag\auto_research.py`.
 
 ## Starting the Application
 
@@ -163,6 +167,8 @@ uvicorn main:app
 (Run pip install -r requirements.txt only when OSS dependencies change.)
 
 - The server will start at `http://127.0.0.1:8000`.
+- **Run it as a single process.** Do not use `--workers` or `WEB_CONCURRENCY`. The conversation history, the rate limit and the chat_id check are kept in the memory of the process and are not shared between processes. The app stops at startup if multiple workers are requested. The conversation history is also deleted when the server restarts, and after 24 hours without use.
+- Behind a reverse proxy on another machine, start uvicorn with `--forwarded-allow-ips <proxy IP>` so that the rate limit uses the user's IP address (`X-Forwarded-For`) instead of the proxy's. Do not set it to `*` unless the server can be reached only through the proxy, because clients could then fake their IP address. Also add the host name to `ALLOWED_HOSTS`.
 - Start the frontend and navigate to `http://localhost:3000/`. For startup instructions, refer to the README.md of the frontend code `agentc_rag_dxclab_client`.
 
 ## How to Modify Vector DB Data
@@ -173,7 +179,7 @@ This script registers data to the Vector DB.
 
 - This script reads txt, pdf, and md files within the `rag_docs` folder, creates an index, and saves it to `src\routers\agentic_rag\index`.
 - Please store English documents in `rag_docs/en` and Japanese documents in `rag_docs/ja`.
-- When you run `create_index.py`, you will be prompted with: `Choose language to index ('ja' or 'en'):` so please enter either `ja` or `en`. Two files, `index.faiss` and `index.pkl`, will then be created. If you enter `ja`, the files will be created in the `src\routers\agentic_rag\index\ja` folder; if you enter `en`, they will be created in the `src\routers\agentic_rag\index\en` folder.
+- When you run `create_index.py`, you will be prompted with: `Choose language to index ('ja' or 'en'):` so please enter either `ja` or `en`. Two files, `index.faiss` and `docstore.json`, will then be created. The old `index.pkl` is no longer used (loading pickle can run code), and it is deleted if it exists. If you enter `ja`, the files will be created in the `src\routers\agentic_rag\index\ja` folder; if you enter `en`, they will be created in the `src\routers\agentic_rag\index\en` folder.
 - The index is created using the embedding model specified by the environment variable `HUG_EMBE_MODEL_NAME`.
 - For text splitting, LangChain’s `CharacterTextSplitter` is used. It divides the document at the specified number of characters. If you need to change the splitting unit—such as splitting by document sections—customization is required.
 

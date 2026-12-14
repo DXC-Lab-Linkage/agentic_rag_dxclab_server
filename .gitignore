@@ -22,3 +22,9 @@ dist/assets/*
 
 # cline
 .clinerules
+
+# Prompt dumps for investigation (contain user questions and search results)
+log_dev_dumps/
+
+# Old pickle format of the FAISS index. Not used (loading pickle can run code).
+*.pkl

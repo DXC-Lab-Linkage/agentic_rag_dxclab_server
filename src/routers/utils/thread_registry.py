@@ -41,3 +41,19 @@ class ThreadRegistry:
             else:
                 break
         return evicted
+
+    def expire(self) -> list[str]:
+        """Remove threads not used for ttl_sec seconds. Called periodically even when no request comes in.
+
+        Returns:
+          list[str]: chat_ids whose conversation history should be deleted.
+        """
+        now = time.monotonic()
+        evicted = []
+        while self._last_used:
+            oldest_id, oldest_time = next(iter(self._last_used.items()))
+            if now - oldest_time < self.ttl_sec:
+                break
+            del self._last_used[oldest_id]
+            evicted.append(oldest_id)
+        return evicted

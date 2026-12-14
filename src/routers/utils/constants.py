@@ -17,10 +17,13 @@ MAX_SESSION_CHAT_IDS = 10
 MAX_USER_REQUEST_LENGTH = 10000
 MAX_CHAT_ID_LENGTH = 64
 
-# rate limit of /api/ask_agent (per client address)
-ASK_AGENT_RATE_LIMIT = 10
-ASK_AGENT_RATE_WINDOW_SEC = 60
+# Default rate limit of /api/ask_agent (per client IP address).
+# Can be changed with the environment variables ASK_AGENT_RATE_LIMIT and ASK_AGENT_RATE_WINDOW_SEC.
+DEFAULT_ASK_AGENT_RATE_LIMIT = 10
+DEFAULT_ASK_AGENT_RATE_WINDOW_SEC = 60
 
 # Conversation history (MemorySaver) kept on the server
 MAX_CHAT_THREADS = 1000
 CHAT_THREAD_TTL_SEC = 24 * 60 * 60
+# Interval to delete expired conversation history even when no request comes in
+THREAD_CLEANUP_INTERVAL_SEC = 10 * 60
